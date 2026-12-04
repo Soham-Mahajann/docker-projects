@@ -1,4 +1,4 @@
-# Docker Projects
+# 🐳 Docker Projects
 
 A hands-on collection of 10 Docker projects documenting my learning journey in Docker and DevOps.
 
