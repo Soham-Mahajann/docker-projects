@@ -113,7 +113,11 @@ docker rmi flask-app
 
 ## Screenshots
 
-Screenshots captured during the Docker build and application testing process will be added here.
+## Screenshots
+
+### Flask Application Running in Docker
+
+![Flask Application Output](screenshots/flask-app-output.png)
 
 ## What I Learned
 
