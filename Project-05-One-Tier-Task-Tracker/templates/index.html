@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps TaskBoard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div>
+            <div class="brand">DevOps<span>TaskBoard.</span></div>
+            <p class="subtitle">Cloud & Infrastructure Workspace</p>
+        </div>
+        <div class="status">● System Online</div>
+    </header>
+
+    <section class="welcome">
+        <h1>My Workspace 👋</h1>
+        <p>Plan, track and complete your DevOps activities.</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Total Tasks</p>
+            <h2 class="blue">{{ total }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending</p>
+            <h2 class="yellow">{{ pending }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed</p>
+            <h2 class="green">{{ completed }}</h2>
+        </div>
+    </section>
+
+    <main class="main-card">
+
+        <div class="section-header">
+            <h2>My Tasks</h2>
+            <span class="task-count">{{ total }} tasks in workspace</span>
+        </div>
+
+        <form class="add-form" action="/add" method="POST">
+            <input
+                type="text"
+                name="title"
+                placeholder="What needs to be done?"
+                maxlength="150"
+                required
+            >
+            <button class="add-btn" type="submit">+ Add Task</button>
+        </form>
+
+        {% if tasks %}
+            {% for task in tasks %}
+                <div class="task {{ 'completed' if task[2] else '' }}">
+
+                    <div class="task-info">
+                        <div class="task-dot"></div>
+                        <span class="task-title">{{ task[1] }}</span>
+                    </div>
+
+                    <div class="actions">
+                        {% if not task[2] %}
+                            <form action="/complete/{{ task[0] }}" method="POST">
+                                <button class="action-btn complete-btn" type="submit">
+                                    ✓ Done
+                                </button>
+                            </form>
+                        {% endif %}
+
+                        <form action="/delete/{{ task[0] }}" method="POST">
+                            <button class="action-btn delete-btn" type="submit">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                <h3>No tasks yet</h3>
+                <p>Add your first task to get started.</p>
+            </div>
+        {% endif %}
+
+    </main>
+
+    <footer>
+        DevOps TaskBoard · Built with Python, Flask, SQLite & Docker
+    </footer>
+
+</div>
+
+</body>
+</html>
